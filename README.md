@@ -15,5 +15,4 @@ Repository foundation only. Application functionality has not been implemented.
 - The client hosts the stack. Self-hosted Supabase is the chosen backend direction.
 - The repository is licensed under GNU AGPL-3.0.
 
-Deployment details, data retention, and the first `.sad` workflow are being decided in the private SaD Shield project. No SaD Shield source or private credentials belong in this repository.
-
+Deployment details, data retention, and release workflow are still being defined.
