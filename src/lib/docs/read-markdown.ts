@@ -1,20 +1,30 @@
 import { readFile } from "node:fs/promises";
+import path from "node:path";
 
-const documentUrls: Record<string, URL> = {
-  "README.md": new URL("../../../README.md", import.meta.url),
-  "CONTRIBUTING.md": new URL("../../../CONTRIBUTING.md", import.meta.url),
-  "CHANGELOG.md": new URL("../../../CHANGELOG.md", import.meta.url),
-};
+function repositoryPathFor(fileName: string): string | null {
+  switch (fileName) {
+    case "README.md":
+      return "README.md";
+    case "CONTRIBUTING.md":
+      return "CONTRIBUTING.md";
+    case "CHANGELOG.md":
+      return "CHANGELOG.md";
+    default:
+      return null;
+  }
+}
 
 export async function readRepositoryMarkdown(fileName: string): Promise<string> {
-  const documentUrl = documentUrls[fileName];
+  const relativePath = repositoryPathFor(fileName);
 
-  if (!documentUrl) {
+  if (!relativePath) {
     throw new Error(`Unknown documentation file: ${fileName}`);
   }
 
+  const filePath = path.join(/* turbopackIgnore: true */ process.cwd(), relativePath);
+
   try {
-    return await readFile(/* turbopackIgnore: true */ documentUrl, "utf8");
+    return await readFile(filePath, "utf8");
   } catch {
     return `# ${fileName}\n\nThis document is not available in the current deployment.`;
   }
